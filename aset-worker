@@ -1,0 +1,15 @@
+export default {
+  async fetch(request) {
+    const url = new URL(request.url)
+
+    // kalau root (/), arahkan ke folder aplikasi
+    if (url.pathname === "/") {
+      url.pathname = "/ModulAset47_SBS/"
+    } else {
+      // semua path lain tetap masuk ke folder aplikasi
+      url.pathname = "/ModulAset47_SBS" + url.pathname
+    }
+
+    return fetch(url.toString(), request)
+  }
+}
